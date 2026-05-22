@@ -4,7 +4,6 @@
 #include <Adafruit_Sensor.h>
 #include <Wire.h>
 
-// Descomente para rodar no Wokwi (sem WiFi/Gemini)
 #define WOKWI_MODE
 
 #ifndef WOKWI_MODE
@@ -13,7 +12,6 @@
 #include <ArduinoJson.h>
 #endif
 
-// Pinos
 #define DHT_PIN     32
 #define DHT_TYPE    DHT22
 #define LED_GREEN   19
@@ -40,9 +38,7 @@ void setLED(int nivel) {
   digitalWrite(LED_RED,    nivel == 2 ? HIGH : LOW);
 }
 
-// LED por threshold local (usado no WOKWI_MODE)
 void applyLEDLocal(float temp, float hum, float ax, float ay, float az) {
-  // Subtrai gravidade do eixo Z para medir apenas vibração real
   float vib = sqrt(ax*ax + ay*ay + (az - 9.81)*(az - 9.81));
   if (temp > 35.0 || hum > 80.0 || vib > 4.0) {
     setLED(2);
