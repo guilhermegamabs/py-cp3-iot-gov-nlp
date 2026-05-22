@@ -1,0 +1,40 @@
+version: 1
+steps:
+  # Aguarda sistema iniciar
+  - wait-serial: "Pronto. Leituras"
+
+  # Leitura 1 - NORMAL (valores padrão, só aguarda)
+  - delay: 12000
+
+  # Leitura 2 - muda pra ALERTA
+  - set-control:
+      part-id: dht1
+      control: temperature
+      value: "32"
+  - set-control:
+      part-id: dht1
+      control: humidity
+      value: "74"
+  - delay: 12000
+
+  # Leitura 3 - muda pra CRITICO
+  - set-control:
+      part-id: dht1
+      control: temperature
+      value: "39"
+  - set-control:
+      part-id: dht1
+      control: humidity
+      value: "86"
+  - delay: 12000
+
+  # Leitura 4 - volta pra NORMAL
+  - set-control:
+      part-id: dht1
+      control: temperature
+      value: "24"
+  - set-control:
+      part-id: dht1
+      control: humidity
+      value: "40"
+  - delay: 12000
